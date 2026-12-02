@@ -1,0 +1,53 @@
+@model POSMultiBodega.Entidades.Dashboard
+@{
+    ViewBag.Title = "Panel general";
+}
+<div class="heading">
+    <div>
+        <div class="eyebrow">RESUMEN DEL NEGOCIO</div>
+        <h1>Panel de control</h1>
+        <p>Información centralizada de ventas y existencias.</p>
+    </div>
+    <a class="btn btn-primary" href="@Url.Action("Pos", "Ventas")">+ Nueva venta</a>
+</div>
+<div class="stats">
+    <article class="stat">
+        <span>Ventas de hoy (UTC)</span>
+        <strong>S/ @Model.VentasHoy.ToString("N2")</strong>
+        <small>Ingresos registrados</small>
+    </article>
+    <article class="stat">
+        <span>Productos activos</span>
+        <strong>@Model.Productos</strong>
+        <small>En catálogo</small>
+    </article>
+    <article class="stat">
+        <span>Bodegas activas</span>
+        <strong>@Model.Bodegas</strong>
+        <small>Sucursales</small>
+    </article>
+    <article class="stat attention">
+        <span>Stock bajo</span>
+        <strong>@Model.BajoStock</strong>
+        <small>Productos por bodega</small>
+    </article>
+</div>
+<div class="dashboard-columns">
+    <section class="panel">
+        <div class="panel-title">
+            <h2>Accesos rápidos</h2>
+        </div>
+        <div class="quick-grid">
+            <a href="@Url.Action("Pos", "Ventas")"><b>▣</b>Registrar venta</a>
+            <a href="@Url.Action("Index", "Inventarios")"><b>▥</b>Consultar stock</a>
+            <a href="@Url.Action("Index", "Productos")"><b>◈</b>Productos</a>
+            <a href="@Url.Action("Index", "Transferencias")"><b>⇄</b>Transferencias</a>
+        </div>
+    </section>
+    <section class="panel welcome">
+        <span class="eyebrow">MULTI-BODEGA</span>
+        <h2>Control de existencias en cada sucursal</h2>
+        <p>Una sola plataforma para visualizar stock, registrar operaciones y mantener la trazabilidad.</p>
+        <a href="@Url.Action("Index", "Reportes")" class="text-link">Ver reportes →</a>
+    </section>
+</div>

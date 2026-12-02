@@ -1,0 +1,41 @@
+@model POSMultiBodega.Entidades.AjusteInventario
+@{
+    ViewBag.Title = "Movimiento de inventario";
+}
+<div class="heading">
+    <div>
+        <div class="eyebrow">INVENTARIO</div>
+        <h1>Registrar movimiento</h1>
+        <p>Entradas o salidas manuales con trazabilidad.</p>
+    </div>
+</div>
+<section class="panel form-panel">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(false, "", new { @class = "error-text" })
+        <div class="form-grid">
+            <div class="field">
+                <label>Bodega</label>
+                @Html.DropDownListFor(x => x.BodegaId, (SelectList)ViewBag.Bodegas, "Seleccionar", new { @class = "input" })
+            </div>
+            <div class="field">
+                <label>Producto</label>
+                @Html.DropDownListFor(x => x.ProductoId, (SelectList)ViewBag.Productos, "Seleccionar", new { @class = "input" })
+            </div>
+            <div class="field">
+                <label>Tipo</label>
+                @Html.DropDownListFor(x => x.Tipo, new SelectList(new[]{"Entrada", "Salida" }), new { @class = "input" })
+            </div>
+            <div class="field">
+                <label>Cantidad</label>
+                @Html.TextBoxFor(x => x.Cantidad, new { @class = "input", type = "number", min = "1", required = "required" })
+            </div>
+            <div class="field wide">
+                <label>Referencia</label>
+                @Html.TextBoxFor(x => x.Referencia, new { @class = "input" })
+            </div>
+        </div>
+        <button class="btn btn-primary">Registrar movimiento</button>
+    }
+</section>

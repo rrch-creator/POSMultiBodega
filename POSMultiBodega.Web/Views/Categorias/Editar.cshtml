@@ -1,0 +1,36 @@
+@model POSMultiBodega.Entidades.Categoria
+@{
+    ViewBag.Title = "Editar Categoria";
+}
+<div class="heading">
+    <div>
+        <div class="eyebrow">CATÁLOGO / CATEGORIAS</div>
+        <h1>@(Model.CategoriaId == 0 ? "Nuevo Categoria" : "Editar Categoria")</h1>
+        <p>Completa los campos y guarda los cambios.</p>
+    </div>
+    <a class="btn btn-muted" href="@Url.Action("Index")">Volver</a>
+</div>
+<section class="panel form-panel">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(x => x.CategoriaId)
+        @Html.ValidationSummary(false, "", new { @class = "error-text" })
+        <div class="form-grid">
+            <div class="field">
+                <label>Nombre</label>
+                @Html.TextBoxFor(x => x.Nombre, new { @class = "input", type = "text" })
+                @Html.ValidationMessageFor(x => x.Nombre)
+            </div>
+            <div class="field">
+                <label>Descripcion</label>
+                @Html.TextBoxFor(x => x.Descripcion, new { @class = "input", type = "text" })
+                @Html.ValidationMessageFor(x => x.Descripcion)
+            </div>
+            <div class="field checkbox">
+                <label>@Html.CheckBoxFor(x => x.Activo) Activo</label>
+            </div>
+        </div>
+        <button class="btn btn-primary">Guardar cambios</button>
+    }
+</section>

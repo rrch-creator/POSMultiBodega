@@ -1,0 +1,1 @@
+app.js: comportamiento global; pos.js: AJAX y carrito LocalStorage.

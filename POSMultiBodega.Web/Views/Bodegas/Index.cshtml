@@ -1,0 +1,60 @@
+@model IEnumerable<POSMultiBodega.Entidades.Bodega>
+@{
+    ViewBag.Title = "Bodegas";
+}
+<div class="heading">
+    <div>
+        <div class="eyebrow">CATÁLOGO</div>
+        <h1>Bodegas</h1>
+        <p>Administra la información de bodegas.</p>
+    </div>
+    @if (User.IsInRole("Administrador"))
+    {
+        <a class="btn btn-primary" href="@Url.Action("Editar")">+ Nuevo</a>
+    }
+</div>
+<section class="panel">
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Dirección</th>
+                    <th>Teléfono</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var x in Model)
+                {
+                    <tr>
+                        <td>@x.Nombre</td>
+                        <td>@x.Direccion</td>
+                        <td>@x.Telefono</td>
+                        <td>
+                            @if (x.Activo)
+                            {
+                                <span class="pill good">Activo</span>
+                            }
+                            else
+                            {
+                                <span class="pill">Inactivo</span>
+                            }
+                        </td>
+                        <td>
+                            @if (User.IsInRole("Administrador"))
+                            {
+                                <a class="text-link" href="@Url.Action("Editar", new { id = x.BodegaId })">Editar</a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    @if (!Model.Any())
+    {
+        <div class="empty">Todavía no hay registros.</div>
+    }
+</section>

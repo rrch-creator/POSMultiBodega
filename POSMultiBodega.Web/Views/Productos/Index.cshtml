@@ -1,0 +1,69 @@
+@using System.Collections.Generic
+@model IEnumerable<POSMultiBodega.Entidades.Producto>
+@{
+    ViewBag.Title = "Productos existentes";
+    var existencias = (IDictionary<int, long>)ViewBag.Existencias;
+}
+<div class="heading">
+    <div>
+        <div class="eyebrow">CATÁLOGO</div>
+        <h1>Productos existentes</h1>
+        <p>Administra la información de productos.</p>
+    </div>
+    <div>
+        <a class="btn btn-muted" href="@Url.Action("Index", "Inventarios")">Existencias por bodega</a>
+        @if (User.IsInRole("Administrador"))
+        {
+            <a class="btn btn-primary" href="@Url.Action("Editar")">+ Nuevo</a>
+        }
+    </div>
+</div>
+<section class="panel">
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Nombre</th>
+                    <th>Precio venta</th>
+                    <th>Unidades</th>
+                    <th>Mínimo</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var x in Model)
+                {
+                    <tr>
+                        <td>@x.Codigo</td>
+                        <td>@x.Nombre</td>
+                        <td>@x.PrecioVenta</td>
+                        <td>@(existencias.ContainsKey(x.ProductoId) ? existencias[x.ProductoId] : 0)</td>
+                        <td>@x.StockMinimo</td>
+                        <td>
+                            @if (x.Activo)
+                            {
+                                <span class="pill good">Activo</span>
+                            }
+                            else
+                            {
+                                <span class="pill">Inactivo</span>
+                            }
+                        </td>
+                        <td>
+                            @if (User.IsInRole("Administrador"))
+                            {
+                                <a class="text-link" href="@Url.Action("Editar", new { id = x.ProductoId })">Editar</a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    @if (!Model.Any())
+    {
+        <div class="empty">Todavía no hay registros.</div>
+    }
+</section>

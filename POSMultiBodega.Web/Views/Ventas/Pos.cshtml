@@ -1,0 +1,67 @@
+@{
+    ViewBag.Title = "Punto de venta";
+}
+<div class="heading">
+    <div>
+        <div class="eyebrow">CAJA / VENTA RÁPIDA</div>
+        <h1>Punto de venta</h1>
+        <p>Busca productos, agrégalos al carrito y registra la venta.</p>
+    </div>
+    <span class="pill good">● Operación local</span>
+</div>
+<div class="pos-grid">
+    <section class="panel">
+        <div class="panel-title">
+            <h2>Catálogo</h2>
+        </div>
+        <div class="field">
+            <label>Buscar productos</label>
+            <input class="input" id="qProducto" placeholder="Nombre o código del producto" autocomplete="off" />
+        </div>
+        <div id="resultados" class="product-grid">
+            <div class="empty">Escribe para buscar productos.</div>
+        </div>
+    </section>
+    <section class="panel cart-panel">
+        <div class="panel-title">
+            <h2>Carrito de compra</h2>
+            <span id="itemsCount" class="pill">0 artículos</span>
+        </div>
+        <div class="field">
+            <label>Bodega de salida</label>
+            @Html.DropDownList("BodegaId", (SelectList)ViewBag.Bodegas, "Seleccionar bodega", new { @id = "bodega", @class = "input" })
+        </div>
+        <div id="carrito" class="cart-list">
+            <div class="empty">Tu carrito está vacío</div>
+        </div>
+        <div class="field">
+            <label>Método de pago</label>
+            <select class="input" id="medioPago">
+                <option>Efectivo</option>
+                <option>Tarjeta</option>
+                <option>Yape</option>
+                <option>Plin</option>
+            </select>
+        </div>
+        <div class="cart-total">
+            <span>Total</span>
+            <strong id="total">S/ 0.00</strong>
+        </div>
+        <div id="mensajePOS" aria-live="polite"></div>
+        @Html.AntiForgeryToken()
+        <button id="confirmar" class="btn btn-primary btn-wide">Confirmar venta →</button>
+        <button id="vaciar" class="btn btn-muted btn-wide">Vaciar carrito</button>
+        <div class="note">El carrito se conserva temporalmente en este navegador. La venta solo se confirma al conectar con SQL Server.</div>
+    </section>
+</div>
+@section scripts {
+    <script>
+        window.posConfig = {
+            buscar: '@Url.Action("Buscar","Productos")',
+            registrar: '@Url.Action("Registrar","Ventas")',
+            detalle: '@Url.Action("Detalle","Ventas")'
+        };
+    </script>
+    <script src="@Url.Content("~/Scripts/pos.js")">
+    </script>
+}

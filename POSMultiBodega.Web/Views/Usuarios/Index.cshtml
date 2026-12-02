@@ -1,0 +1,47 @@
+@model IEnumerable<POSMultiBodega.Entidades.Usuario>
+@{
+    ViewBag.Title = "Usuarios";
+}
+<div class="heading">
+    <div>
+        <div class="eyebrow">SEGURIDAD</div>
+        <h1>Usuarios y roles</h1>
+        <p>Accesos al sistema según permisos.</p>
+    </div>
+    <a class="btn btn-primary" href="@Url.Action("Nuevo")">+ Crear usuario</a>
+</div>
+<section class="panel">
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                    <th>Rol</th>
+                    <th>Estado</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var x in Model)
+                {
+                    <tr>
+                        <td>@x.Nombre</td>
+                        <td>@x.Correo</td>
+                        <td>@x.Rol</td>
+                        <td>@(x.Activo ? "Activo" : "Inactivo")</td>
+                        <td>
+                            @using (Html.BeginForm("Estado", "Usuarios"))
+                            {
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@x.UsuarioId"/>
+                                <input type="hidden" name="activo" value="@(x.Activo?"false":"true")"/>
+                                <button class="btn btn-muted btn-sm">@(x.Activo ? "Desactivar" : "Activar")</button>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

@@ -1,0 +1,41 @@
+@model POSMultiBodega.Entidades.Bodega
+@{
+    ViewBag.Title = "Editar Bodega";
+}
+<div class="heading">
+    <div>
+        <div class="eyebrow">CATÁLOGO / BODEGAS</div>
+        <h1>@(Model.BodegaId == 0 ? "Nuevo Bodega" : "Editar Bodega")</h1>
+        <p>Completa los campos y guarda los cambios.</p>
+    </div>
+    <a class="btn btn-muted" href="@Url.Action("Index")">Volver</a>
+</div>
+<section class="panel form-panel">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(x => x.BodegaId)
+        @Html.ValidationSummary(false, "", new { @class = "error-text" })
+        <div class="form-grid">
+            <div class="field">
+                <label>Nombre</label>
+                @Html.TextBoxFor(x => x.Nombre, new { @class = "input", type = "text" })
+                @Html.ValidationMessageFor(x => x.Nombre)
+            </div>
+            <div class="field">
+                <label>Direccion</label>
+                @Html.TextBoxFor(x => x.Direccion, new { @class = "input", type = "text" })
+                @Html.ValidationMessageFor(x => x.Direccion)
+            </div>
+            <div class="field">
+                <label>Telefono</label>
+                @Html.TextBoxFor(x => x.Telefono, new { @class = "input", type = "text" })
+                @Html.ValidationMessageFor(x => x.Telefono)
+            </div>
+            <div class="field checkbox">
+                <label>@Html.CheckBoxFor(x => x.Activo) Activo</label>
+            </div>
+        </div>
+        <button class="btn btn-primary">Guardar cambios</button>
+    }
+</section>

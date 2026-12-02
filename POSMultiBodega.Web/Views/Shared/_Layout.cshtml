@@ -1,0 +1,76 @@
+@{
+    var logged = Request.IsAuthenticated;
+    var admin = logged && User.IsInRole("Administrador");
+}
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width,initial-scale=1"/>
+        <title>@ViewBag.Title · POS Multi-Bodega</title>
+        <link rel="stylesheet" href="@Url.Content("~/Content/site.css")" />
+    </head>
+    <body>
+        @if (logged)
+        {
+            <div class="shell">
+                <aside class="sidebar">
+                    <a class="brand" href="@Url.Action("Index", "Home")"><span class="brand-mark">▦</span><span>POS<span class="brand-accent">MultiBodega</span><small>GESTIÓN COMERCIAL</small></span></a>
+                    <div class="nav-caption">OPERACIONES</div>
+                    <a href="@Url.Action("Index", "Home")">◫ &nbsp; Panel general</a>
+                    <a href="@Url.Action("Pos", "Ventas")">▣ &nbsp; Punto de venta</a>
+                    <a href="@Url.Action("Index", "Ventas")">≡ &nbsp; Historial de ventas</a>
+                    <div class="nav-caption">INVENTARIO</div>
+                    <a href="@Url.Action("Index", "Productos")">◈ &nbsp; Productos existentes</a>
+                    <a href="@Url.Action("Index", "Categorias")">▤ &nbsp; Categorías</a>
+                    <a href="@Url.Action("Index", "Bodegas")">⌂ &nbsp; Bodegas</a>
+                    <a href="@Url.Action("Index", "Transferencias")">⇄ &nbsp; Transferencias</a>
+                    <a href="@Url.Action("Movimientos", "Inventarios")">↗ &nbsp; Movimientos</a>
+                    <div class="nav-caption">GESTIÓN</div>
+                    <a href="@Url.Action("Index", "Reportes")">◩ &nbsp; Reportes</a>
+                    @if (admin)
+                    {
+                        <a href="@Url.Action("Index", "Usuarios")">♙ &nbsp; Usuarios y roles</a>
+                    }
+                </aside>
+                <div class="main">
+                    <header class="topbar">
+                        <button class="mobile-menu" type="button" onclick="document.body.classList.toggle('menu-open')">☰</button>
+                        <div class="top-caption">
+                            Panel de administración
+                            <span> / @ViewBag.Title</span>
+                        </div>
+                        <div class="user-info">
+                            ● &nbsp;
+                            @User.Identity.Name.Split('|').Last()
+                            &nbsp;
+                            <form method="post" action="@Url.Action("Salir","Cuenta")" style="display:inline">
+                                @Html.AntiForgeryToken()
+                                <button class="btn btn-muted btn-sm">Salir</button>
+                            </form>
+                        </div>
+                    </header>
+                    <main class="content">
+                        @if (TempData["Exito"] != null)
+                        {
+                            <div class="alert success">@TempData["Exito"]</div>
+                        }
+                        @if (TempData["Error"] != null)
+                        {
+                            <div class="alert danger">@TempData["Error"]</div>
+                        }
+                        @RenderBody()
+                    </main>
+                    <footer class="footer">© @DateTime.Now.Year POS Multi-Bodega · Plataforma de administración</footer>
+                </div>
+            </div>
+        }
+        else
+        {
+            <main class="auth-wrapper">@RenderBody()</main>
+        }
+        <script src="@Url.Content("~/Scripts/app.js")">
+        </script>
+        @RenderSection("scripts", false)
+    </body>
+</html>

@@ -1,0 +1,41 @@
+@model IEnumerable<POSMultiBodega.Entidades.Venta>
+@{
+    ViewBag.Title = "Ventas";
+}
+<div class="heading">
+    <div>
+        <div class="eyebrow">CAJA Y VENTAS</div>
+        <h1>Historial de ventas</h1>
+        <p>Operaciones completadas y comprobantes.</p>
+    </div>
+    <a class="btn btn-primary" href="@Url.Action("Pos")">+ Nueva venta</a>
+</div>
+<section class="panel">
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>N.º</th>
+                    <th>Fecha UTC</th>
+                    <th>Bodega</th>
+                    <th>Medio de pago</th>
+                    <th>Total</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var x in Model)
+                {
+                    <tr>
+                        <td>#@x.VentaId</td>
+                        <td>@x.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>@x.Bodega</td>
+                        <td>@x.MedioPago</td>
+                        <td><strong>S/ @x.Total.ToString("N2")</strong></td>
+                        <td><a class="text-link" href="@Url.Action("Detalle", new { id = x.VentaId })">Ver ticket</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

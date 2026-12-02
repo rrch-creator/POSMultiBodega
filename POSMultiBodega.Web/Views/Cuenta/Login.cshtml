@@ -1,0 +1,25 @@
+@model POSMultiBodega.Web.Models.LoginModel
+@{
+    ViewBag.Title = "Iniciar sesión";
+}
+<div class="auth-card">
+    <div class="auth-icon">▦</div>
+    <div class="eyebrow">BIENVENIDO</div>
+    <h1>Accede a tu negocio</h1>
+    <p>Ventas, inventario y bodegas en una sola plataforma.</p>
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(false, "", new { @class = "error-text" })
+        <div class="field">
+            <label>Correo electrónico</label>
+            @Html.TextBoxFor(x => x.Correo, new { @class = "input", type = "email", autocomplete = "username", required = "required" })
+        </div>
+        <div class="field">
+            <label>Contraseña</label>
+            @Html.PasswordFor(x => x.Clave, new { @class = "input", autocomplete = "current-password", required = "required" })
+        </div>
+        <button class="btn btn-primary btn-wide">Ingresar al sistema →</button>
+    }
+    <div class="auth-foot">POSMultiBodega · Acceso protegido</div>
+</div>

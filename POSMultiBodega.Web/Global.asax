@@ -1,0 +1,1 @@
+<%@ Application Codebehind="Global.asax.cs" Inherits="POSMultiBodega.Web.MvcApplication" Language="C#" %>

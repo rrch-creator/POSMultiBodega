@@ -1,0 +1,28 @@
+@model POSMultiBodega.Web.Models.UsuarioNuevoModel
+@{
+    ViewBag.Title = "Configuración inicial";
+}
+<div class="auth-card">
+    <div class="auth-icon">⚙</div>
+    <div class="eyebrow">PRIMER INICIO</div>
+    <h1>Configura tu administrador</h1>
+    <p>Solo aparece cuando todavía no existe ningún usuario. Usa una contraseña fuerte y privada.</p>
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(false, "", new { @class = "error-text" })
+        <div class="field">
+            <label>Nombre</label>
+            @Html.TextBoxFor(x => x.Nombre, new { @class = "input", required = "required" })
+        </div>
+        <div class="field">
+            <label>Correo</label>
+            @Html.TextBoxFor(x => x.Correo, new { @class = "input", type = "email", required = "required" })
+        </div>
+        <div class="field">
+            <label>Contraseña (10+ caracteres)</label>
+            @Html.PasswordFor(x => x.Clave, new { @class = "input", minlength = "10", required = "required" })
+        </div>
+        <button class="btn btn-primary btn-wide">Crear administrador</button>
+    }
+</div>

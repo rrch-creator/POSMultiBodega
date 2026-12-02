@@ -1,0 +1,44 @@
+@model IEnumerable<POSMultiBodega.Entidades.Transferencia>
+@{
+    ViewBag.Title = "Transferencias";
+}
+<div class="heading">
+    <div>
+        <div class="eyebrow">LOGÍSTICA</div>
+        <h1>Transferencias entre bodegas</h1>
+        <p>Movimientos entre sucursales con control de stock.</p>
+    </div>
+    @if (User.IsInRole("Administrador"))
+    {
+        <a class="btn btn-primary" href="@Url.Action("Nueva")">+ Nueva transferencia</a>
+    }
+</div>
+<section class="panel">
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>N.º</th>
+                    <th>Fecha UTC</th>
+                    <th>Origen</th>
+                    <th>Destino</th>
+                    <th>Unidades</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var x in Model)
+                {
+                    <tr>
+                        <td>#@x.TransferenciaId</td>
+                        <td>@x.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>@x.Origen</td>
+                        <td>@x.Destino</td>
+                        <td>@x.Cantidad</td>
+                        <td><span class="pill good">@x.Estado</span></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

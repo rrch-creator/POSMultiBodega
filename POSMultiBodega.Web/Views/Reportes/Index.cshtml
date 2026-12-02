@@ -1,0 +1,53 @@
+@model IEnumerable<POSMultiBodega.Entidades.Venta>
+@{
+    ViewBag.Title = "Reportes";
+    var d = (POSMultiBodega.Entidades.Dashboard)ViewBag.Dashboard;
+}
+<div class="heading">
+    <div>
+        <div class="eyebrow">ANÁLISIS COMERCIAL</div>
+        <h1>Reportes y resultados</h1>
+        <p>Información de ventas y stock para la toma de decisiones.</p>
+    </div>
+    <button class="btn btn-muted" onclick="window.print()">Imprimir reporte</button>
+</div>
+<div class="stats">
+    <article class="stat">
+        <span>Ventas de hoy (UTC)</span>
+        <strong>S/ @d.VentasHoy.ToString("N2")</strong>
+    </article>
+    <article class="stat">
+        <span>Stock bajo</span>
+        <strong>@d.BajoStock</strong>
+    </article>
+    <article class="stat">
+        <span>Bodegas activas</span>
+        <strong>@d.Bodegas</strong>
+    </article>
+</div>
+<section class="panel">
+    <h2>Últimas operaciones</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Venta</th>
+                    <th>Bodega</th>
+                    <th>Fecha</th>
+                    <th>Importe</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var x in Model)
+                {
+                    <tr>
+                        <td>#@x.VentaId</td>
+                        <td>@x.Bodega</td>
+                        <td>@x.Fecha.ToString("dd/MM/yyyy")</td>
+                        <td>S/ @x.Total.ToString("N2")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

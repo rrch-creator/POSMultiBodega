@@ -1,0 +1,37 @@
+@model POSMultiBodega.Entidades.PedidoTransferencia
+@{
+    ViewBag.Title = "Nueva transferencia";
+}
+<div class="heading">
+    <div>
+        <div class="eyebrow">LOGÍSTICA</div>
+        <h1>Transferir productos</h1>
+        <p>Al confirmar se descuenta el origen y se suma el destino en una transacción.</p>
+    </div>
+</div>
+<section class="panel form-panel">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(false, "", new { @class = "error-text" })
+        <div class="form-grid">
+            <div class="field">
+                <label>Origen</label>
+                @Html.DropDownListFor(x => x.OrigenBodegaId, (SelectList)ViewBag.Bodegas, "Seleccionar", new { @class = "input" })
+            </div>
+            <div class="field">
+                <label>Destino</label>
+                @Html.DropDownListFor(x => x.DestinoBodegaId, (SelectList)ViewBag.Bodegas, "Seleccionar", new { @class = "input" })
+            </div>
+            <div class="field">
+                <label>Producto</label>
+                @Html.DropDownListFor(x => x.ProductoId, (SelectList)ViewBag.Productos, "Seleccionar", new { @class = "input" })
+            </div>
+            <div class="field">
+                <label>Cantidad</label>
+                @Html.TextBoxFor(x => x.Cantidad, new { @class = "input", type = "number", min = "1", required = "required" })
+            </div>
+        </div>
+        <button class="btn btn-primary">Confirmar transferencia</button>
+    }
+</section>

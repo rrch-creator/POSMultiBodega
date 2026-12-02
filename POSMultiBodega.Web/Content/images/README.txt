@@ -1,0 +1,1 @@
+Añade imágenes de productos aquí o utiliza rutas locales aprobadas.

@@ -1,0 +1,37 @@
+@model POSMultiBodega.Web.Models.UsuarioNuevoModel
+@{
+    ViewBag.Title = "Nuevo usuario";
+}
+<div class="heading">
+    <div>
+        <div class="eyebrow">SEGURIDAD</div>
+        <h1>Crear usuario</h1>
+        <p>Asigna un rol con permisos adecuados.</p>
+    </div>
+</div>
+<section class="panel form-panel">
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(false, "", new { @class = "error-text" })
+        <div class="form-grid">
+            <div class="field">
+                <label>Nombre</label>
+                @Html.TextBoxFor(x => x.Nombre, new { @class = "input", required = "required" })
+            </div>
+            <div class="field">
+                <label>Correo</label>
+                @Html.TextBoxFor(x => x.Correo, new { @class = "input", type = "email", required = "required" })
+            </div>
+            <div class="field">
+                <label>Contraseña</label>
+                @Html.PasswordFor(x => x.Clave, new { @class = "input", minlength = "10", required = "required" })
+            </div>
+            <div class="field">
+                <label>Rol</label>
+                @Html.DropDownListFor(x => x.Rol, new SelectList(new[]{"Administrador", "Cajero" }), new { @class = "input" })
+            </div>
+        </div>
+        <button class="btn btn-primary">Crear usuario</button>
+    }
+</section>

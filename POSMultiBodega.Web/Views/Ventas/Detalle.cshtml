@@ -1,0 +1,74 @@
+@model POSMultiBodega.Entidades.VentaConsulta
+@{
+    ViewBag.Title = "Detalle de venta";
+}
+<div class="heading">
+    <div>
+        <div class="eyebrow">VENTAS / DETALLE</div>
+        <h1>Venta #@Model.Venta.VentaId</h1>
+        <p>@Model.Venta.Bodega · @Model.Venta.Fecha.ToString("dd/MM/yyyy HH:mm") UTC</p>
+    </div>
+    <a class="btn btn-primary" href="@Url.Action("Ticket", new { id = Model.Venta.VentaId })">Descargar PDF</a>
+</div>
+<section class="panel">
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Cantidad</th>
+                    <th>P. unitario</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var x in Model.Lineas)
+                {
+                    <tr>
+                        <td>@x.Producto</td>
+                        <td>@x.Cantidad</td>
+                        <td>S/ @x.PrecioUnitario.ToString("N2")</td>
+                        <td>S/ @x.Subtotal.ToString("N2")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="grand-total">
+        Total pagado
+        <strong>S/ @Model.Venta.Total.ToString("N2")</strong>
+    </div>
+    <p class="note">Comprobante de venta interno para demostración; no sustituye una factura o boleta fiscal autorizada.</p>
+</section>
+<section class="panel form-panel">
+    <h2>Compartir ticket por WhatsApp</h2>
+    <form id="ticket-whatsapp" target="_blank" rel="noopener noreferrer" method="get"
+       data-ticket-url="@Url.Action("Ticket", new { id = Model.Venta.VentaId })">
+        <div class="field">
+            <label for="ticket-telefono">Número de WhatsApp del cliente</label>
+            <input id="ticket-telefono" class="input" type="tel" inputmode="tel" maxlength="28"
+          placeholder="9XX XXX XXX o +51 9XX XXX XXX" aria-describedby="ticket-whatsapp-ayuda" required />
+        </div>
+        <input type="hidden" name="text" value="Hola, este es el resumen de tu venta #@(Model.Venta.VentaId) por S/ @(Model.Venta.Total.ToString("N2")). Gracias por tu compra." />
+        <p id="ticket-whatsapp-ayuda" class="note">Comprobante de venta en PDF.</p>
+        <button id="ticket-whatsapp-enviar" class="btn btn-primary" type="submit" disabled>Enviar por WhatsApp</button>
+    </form>
+</section>
+<section class="panel form-panel">
+    <h2>Enviar por correo</h2>
+    <form id="ticket-correo" data-ticket-url="@Url.Action("Ticket", new { id = Model.Venta.VentaId })"
+       data-subject="Ticket de la venta #@(Model.Venta.VentaId)"
+       data-message="Hola, te adjunto el ticket de la venta #@(Model.Venta.VentaId) por S/ @(Model.Venta.Total.ToString("N2")). Gracias por tu compra.">
+        <div class="field">
+            <label for="ticket-email">Correo del cliente</label>
+            <input id="ticket-email" class="input" type="email" maxlength="254" required
+          placeholder="cliente@ejemplo.com" aria-describedby="ticket-correo-ayuda" />
+        </div>
+        <p id="ticket-correo-ayuda" class="note">Comprobante de venta en PDF.</p>
+        <button id="ticket-correo-enviar" class="btn btn-primary" type="submit" disabled>Enviar por correo</button>
+    </form>
+</section>
+@section scripts {
+    <script src="@Url.Content("~/Scripts/ticket-whatsapp.js")">
+    </script>
+}
